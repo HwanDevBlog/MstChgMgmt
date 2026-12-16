@@ -239,6 +239,17 @@ npm run test:e2e
 
 Eclipse에서는 Gradle Wrapper·Java 21·프로젝트별 Gradle user home `.gradle-user-home`을 사용합니다. 이 PC의 Gradle Arguments와 JVM Arguments에는 `-Dorg.gradle.internal.instrumentation.agent=false`를 지정합니다. 의존성 변경 후 F5 → Gradle → Refresh Gradle Project를 실행하고, 이클립스에서는 프로젝트 루트의 `MstChgMgmt - localRun.launch`를 우클릭 → Run As → MstChgMgmt - localRun으로 실행합니다. 이 공유 실행 구성은 `LocalApplication`을 실행하며, PostgreSQL 도구 메시지용 `LC_ALL=C`·`LANG=C`와 UTF-8 콘솔을 지정합니다. 실행 구성의 Working directory는 프로젝트 루트로 지정합니다. 로컬 실행기는 `frontend/dist`를 직접 제공하므로 프론트엔드 빌드가 먼저 필요합니다. 이미 빌드한 뒤 서버 코드만 바꿨다면 F5로 새로고침하고 서버를 종료·재실행하면 됩니다.
 
+### AI 챗봇 시연
+
+로그인 후 화면 오른쪽 아래 **AI 챗봇**에서 사이트 소개, 역할과 요청 상태, CSV 검증, 승인·반려·철회 절차 등을 질문할 수 있습니다. 검수된 질문이나 별칭이 일치하면 앱이 바로 답하고, 다른 표현은 Gemini 3.5 Flash-Lite가 관련 항목을 최대 3개 골라 보여줍니다.
+
+1. Google AI Studio에서 **Cloud Billing을 연결하지 않은 Free Tier 프로젝트**의 키를 준비하고, 프로젝트의 모델별 사용량 한도를 확인합니다. [Gemini 요금 안내](https://aistudio.google.com/docs/billing) · [프로젝트 한도](https://aistudio.google.com/rate-limit)
+2. 서버 실행 환경에 `GEMINI_API_KEY`와 `MCR_HELP_AI_ENABLED=true`를 설정합니다. Windows에서 Eclipse로 실행할 때는 사용자 환경 변수에 두 값을 설정한 뒤 Eclipse를 완전히 종료하고 다시 열어 환경 변수를 상속받습니다. 공유 `MstChgMgmt - localRun.launch`나 저장소에는 키를 넣지 않습니다.
+3. 프론트엔드를 빌드하고 로컬 서버를 시작합니다. 요청자로 로그인해 “이 사이트는 뭐 하는 곳이야?”를 입력하면 검수된 사이트 소개가 바로 표시됩니다. “CSV 양식은 어디서 확인하고, 검증한 다음 어떤 버튼으로 승인 요청을 제출하나요?”를 질문해 **Gemini가 찾은 도움말** 표시와 함께 여러 안내가 나오는지 확인합니다.
+
+AI를 사용할 수 없을 때는 이용 도움말에 추천 항목을 최대 3개 표시합니다. 다른 항목은 **전체 도움말 보기**에서 확인할 수 있습니다. Gemini 호출은 계정당 하루 5회, 서버 전체 하루 10회·분당 2회로 제한합니다. 앱의 분당·일일 제한과 Gemini의 요청 제한은 화면에서 구분합니다. 제한 또는 연결 실패 시 이용 도움말에서 항목을 확인하거나 다른 질문을 보낼 수 있습니다. 검수된 질문과 별칭은 호출 한도를 차감하지 않습니다. 이 제한은 서버를 재시작하면 초기화되며 Gemini 프로젝트의 별도 한도는 계속 적용됩니다. 자유 질문에는 개인정보나 실제 요청 내용을 입력하지 않습니다. [무료 서비스 데이터 정책](https://aistudio.google.com/docs/terms#data-use-unpaid)
+
+
 ## 주요 API
 
 | Method | URL | 설명 |
@@ -247,6 +258,8 @@ Eclipse에서는 Gradle Wrapper·Java 21·프로젝트별 Gradle user home `.gra
 | `POST` | `/api/auth/login` | 아이디·비밀번호로 세션 로그인 |
 | `POST` | `/api/auth/logout` | 세션 로그아웃 |
 | `GET` | `/api/auth/me` | 로그인 사용자와 역할 조회 |
+| `GET` | `/api/help` | 역할별 추천 도움말과 AI 활성화 여부 조회 |
+| `POST` | `/api/help/ask` | 자연어 질문을 분류해 검수된 도움말 반환 |
 | `GET` | `/api/equipment` | 현재 장비 기준정보 조회 |
 | `POST` | `/api/requests` | 본인 임시 요청 생성 |
 | `GET` | `/api/requests/mine` | 본인 요청 목록 조회 |

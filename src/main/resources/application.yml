@@ -33,6 +33,11 @@ spring:
     deserialization:
       fail-on-unknown-properties: true
 
+mcr:
+  help:
+    # 무료 전용 프로젝트 키를 실행 환경에서 주입한 시연에서만 활성화한다.
+    ai-enabled: ${MCR_HELP_AI_ENABLED:false}
+
 logging:
   level:
     org.hibernate.orm.jdbc.bind: OFF

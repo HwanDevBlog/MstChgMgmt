@@ -1,3 +1,13 @@
+export type HelpPage = 'catalog' | 'requests' | 'approvals' | 'history';
+export type HelpTopic = { id: string; question: string; page: HelpPage | null; answer: string };
+export type HelpMenu = { aiEnabled: boolean; topics: HelpTopic[] };
+export type HelpAnswer = {
+  status: 'AI' | 'LOCAL' | 'OUT_OF_SCOPE' | 'DISABLED' | 'MINUTE_LIMIT' | 'DAILY_LIMIT' |
+    'GEMINI_LIMIT' | 'LIMIT' | 'BUSY' | 'PRIVATE_INPUT' | 'UNAVAILABLE';
+  topics?: HelpTopic[];
+  topic?: HelpTopic | null;
+};
+
 export type User = { id: number; username: string; roles: string[] };
 export type Equipment = {
   code: string; name: string; category: string; dailyFeeKrw: string; active: boolean; version: string;
@@ -57,15 +67,18 @@ async function send<T>(path: string, options: RequestInit = {}): Promise<T> {
   return response.status === 204 ? undefined as T : response.json() as Promise<T>;
 }
 
-async function mutate<T>(path: string, body?: BodyInit, contentType?: string): Promise<T> {
+async function mutate<T>(path: string, body?: BodyInit, contentType?: string, signal?: AbortSignal): Promise<T> {
   // 로그인과 로그아웃 뒤 토큰이 바뀌므로 각 변경 요청 직전에 현재 토큰을 조회한다.
-  const csrf = await send<{ headerName: string; token: string }>('/api/auth/csrf');
+  const csrf = await send<{ headerName: string; token: string }>('/api/auth/csrf', signal ? { signal } : undefined);
   const headers: Record<string, string> = { [csrf.headerName]: csrf.token };
   if (contentType) headers['Content-Type'] = contentType;
-  return send<T>(path, { method: 'POST', headers, body });
+  return send<T>(path, { method: 'POST', headers, body, ...(signal ? { signal } : {}) });
 }
 
 export const api = {
+  helpMenu: (signal: AbortSignal) => send<HelpMenu>('/api/help', { signal }),
+  askHelp: (question: string, signal: AbortSignal) => mutate<HelpAnswer>('/api/help/ask',
+    JSON.stringify({ question }), 'application/json', signal),
   pending: () => send<ChangeRequest[]>('/api/approvals/pending'),
   applied: () => send<ChangeRequest[]>('/api/history/applied'),
   history: (requestId: number) => send<RevisionInfo[]>(`/api/requests/${requestId}/history`),

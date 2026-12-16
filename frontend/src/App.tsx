@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState, useRef } from 'react';
 import RevisionWorkspace from './RevisionWorkspace';
 import SubmissionPanel from './SubmissionPanel';
 import RevisionHistory from './RevisionHistory';
+import HelpWidget from './HelpWidget';
 import type { FormEvent } from 'react';
 import { api, ApiError, formatFee } from './api';
 import type { ChangeRequest, Equipment, User } from './api';
@@ -194,5 +195,6 @@ export default function App() {
           </div>}
         </>}
       </main></div>
+    <HelpWidget key={user.id} page={page} onNavigate={navigate} onSessionExpired={reportForSession} />
   </div>;
 }
