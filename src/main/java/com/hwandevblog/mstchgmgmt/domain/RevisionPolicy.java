@@ -1,5 +1,6 @@
 package com.hwandevblog.mstchgmgmt.domain;
 
+import java.io.Serial;
 import java.util.Set;
 
 /**
@@ -17,6 +18,7 @@ public final class RevisionPolicy {
     }
     public record Revision(long ownerId, long revisionId, long currentRevisionId, State state) { }
     public static final class Denied extends RuntimeException {
+        @Serial private static final long serialVersionUID = 1L;
         private final Failure failure;
         public Denied(Failure failure) { super(failure.name()); this.failure = failure; }
         public Failure failure() { return failure; }

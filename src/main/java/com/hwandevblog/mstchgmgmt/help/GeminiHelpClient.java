@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
+import java.io.Serial;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -127,6 +128,8 @@ class GeminiHelpClient {
 
     /** 외부 호출 제한 여부만 서비스에 전달한다. */
     static final class ProviderFailure extends RuntimeException {
+        @Serial private static final long serialVersionUID = 1L;
+
         final boolean limited;
 
         ProviderFailure(boolean limited) {
