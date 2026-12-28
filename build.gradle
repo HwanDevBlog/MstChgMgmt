@@ -6,7 +6,7 @@ plugins {
 
 group = 'com.hwandevblog'
 version = '0.1.0-SNAPSHOT'
-description = 'Equipment catalog change validation and approval toy project'
+description = 'Equipment catalog change validation and approval project'
 
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(21) }

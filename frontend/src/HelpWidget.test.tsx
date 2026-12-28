@@ -114,7 +114,7 @@ test('답변의 문단과 절차 단계를 구분해 표시한다', async () => 
   expect(input).toHaveAccessibleDescription(/개인정보를 입력하지 마세요\./);
 });
 
-test('이전 서버의 단일 도움말 응답도 표시한다', async () => {
+test('도움말이 하나만 담긴 응답도 표시한다', async () => {
   vi.spyOn(api, 'helpMenu').mockResolvedValue({ aiEnabled: true, topics: [topic] });
   vi.spyOn(api, 'askHelp').mockResolvedValue({ status: 'AI', topic });
   const { dialog } = open();
