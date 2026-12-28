@@ -333,7 +333,7 @@ AI를 사용할 수 없을 때는 이용 도움말에 추천 항목을 최대 3�
 
 2026-10-19 전체 UI 검수에서 로그인·기준정보·요청·검증·제출 검토·승인·반려·철회·반영 이력과 빈 목록을 데스크톱 1440px·모바일 390px로 확인했습니다. 실제 데이터 화면 11종과 GET 응답만 대체한 오류·빈 목록 2종을 총 26개 캡처로 확인했고, 표 헤더·본문 정렬과 페이지 가로 넘침·브라우저 실행 오류를 점검했습니다. 상세 선택·검증 완료 시 해당 영역으로 이동하며, 긴 목록은 내부 스크롤을 사용합니다.
 
-서버 테스트 보고서는 `build/reports/tests/test/index.html`, 브라우저 캡처는 `frontend/test-results/`에서 확인합니다. GitHub Actions는 main push와 main 대상 pull request에서 백엔드·프론트엔드를 각각 검증하도록 구성했습니다. 백엔드는 Java 21에서 PostgreSQL 통합 테스트를 포함한 전체 서버 테스트를 실행하고, 프론트엔드는 Node 24에서 npm ci·타입 검사·UI 테스트·빌드를 실행합니다. Chrome E2E와 재시작 시연은 로컬 검증이며 CI 실행에는 포함하지 않았습니다. 2026-10-15 커밋 `cae4afa`의 [Backend CI](https://github.com/HwanDevBlog/MstChgMgmt/actions/runs/38705508866)와 [Frontend CI](https://github.com/HwanDevBlog/MstChgMgmt/actions/runs/38705508783)가 모두 성공했습니다.
+서버 테스트 보고서는 `build/reports/tests/test/index.html`, 브라우저 캡처는 `frontend/test-results/`에서 확인합니다. GitHub Actions는 main push와 main 대상 pull request에서 백엔드·프론트엔드를 각각 검증하도록 구성했습니다. 백엔드는 Java 21에서 PostgreSQL 통합 테스트를 포함한 전체 서버 테스트를 실행하고, 프론트엔드는 Node 24에서 npm ci·타입 검사·UI 테스트·빌드를 실행합니다. Chrome E2E와 재시작 시연은 로컬 검증이며 CI 실행에는 포함하지 않았습니다. 2026-10-15에 실행한 [Backend CI](https://github.com/HwanDevBlog/MstChgMgmt/actions/runs/38705508866)와 [Frontend CI](https://github.com/HwanDevBlog/MstChgMgmt/actions/runs/38705508783)가 모두 성공했습니다.
 
 ## 개발 및 검증 방식
 
