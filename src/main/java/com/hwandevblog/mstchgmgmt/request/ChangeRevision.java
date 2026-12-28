@@ -6,7 +6,7 @@ import java.time.Instant;
 
 /**
  * 리비전의 상태와 임시 작성 사유를 보관한다.
- * 불변 제출 내용은 후속 단계에서 상태와 분리해 저장한다.
+ * 불변 제출 내용은 상태와 분리해 별도 테이블에 저장한다.
  */
 @Entity
 @Table(name = "change_revision")

@@ -6,7 +6,7 @@ if (-not $env:JAVA_HOME) {
     if ($javaCommand) {
         $env:JAVA_HOME = Split-Path -Parent (Split-Path -Parent $javaCommand.Source)
     } else {
-        $bundled = Get-ChildItem -Path 'C:\toyProject\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21*\jre\bin\javac.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+        $bundled = Get-ChildItem -Path (Join-Path $projectRoot '..\..\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21*\jre\bin\javac.exe') -ErrorAction SilentlyContinue | Select-Object -First 1
         if ($bundled) { $env:JAVA_HOME = Split-Path -Parent (Split-Path -Parent $bundled.FullName) }
     }
 }

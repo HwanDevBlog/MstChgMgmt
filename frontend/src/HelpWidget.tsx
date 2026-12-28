@@ -160,7 +160,7 @@ function HelpPanel({ page, onNavigate, onSessionExpired, onClose }: Props & { on
       switch (answer.status) {
         case 'AI':
         case 'LOCAL': {
-          // 실행 중인 Eclipse 서버가 이전 형식으로 응답해도 기존 안내를 표시한다.
+          // 도움말이 하나만 담긴 응답도 같은 목록으로 표시한다.
           const articles = answer.topics ?? (answer.topic ? [answer.topic] : []);
           if (articles.length) setReply({ question: text, topics: articles, fromAi: answer.status === 'AI' });
           else setUnavailableReason('도움말 응답을 읽을 수 없습니다.');

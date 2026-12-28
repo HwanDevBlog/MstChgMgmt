@@ -4,7 +4,7 @@ import java.util.Set;
 
 /**
  * 사용자 역할과 요청 소유권, 현재 리비전과 상태에 따라 허용할 동작을 판단한다.
- * 후속 서버 서비스에서 인증된 사용자 정보를 전달해 객체별 접근을 검사한다.
+ * 서비스에서 인증된 사용자 정보를 전달받아 객체별 접근을 검사한다.
  */
 public final class RevisionPolicy {
     public enum Role { REQUESTER, APPROVER, VIEWER }
