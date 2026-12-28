@@ -145,7 +145,7 @@ class AccessApiTest extends PostgresIntegrationTest {
         mvc.perform(post("/api/requests").session(session)
                 .header(token.get("headerName").asText(), token.get("token").asText())
                 .contentType("application/json").content(json.writeValueAsString(java.util.Map.of("reason", "가".repeat(501)))))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_REASON"));
         mvc.perform(get("/api/requests/mine").session(session)).andExpect(content().json("[]"));
     }
 

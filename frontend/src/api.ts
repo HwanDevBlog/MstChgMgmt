@@ -49,7 +49,7 @@ const errorMessages: Record<string, string> = {
   TRANSACTION_FAILED: '처리 중 오류가 발생해 전체 변경이 롤백되었습니다. 처리 결과를 확인하고 다시 시도하세요.',
   REASON_REQUIRED: '제출할 변경 사유를 입력하고 저장하세요.', VALIDATION_REQUIRED: '파일을 업로드하고 오류 없이 검증을 완료하세요.',
   STALE_CATALOG: '기준정보가 변경되었습니다. 다시 검증하고 변경 내용을 검토하세요.', NO_CHANGES: '변경할 내용이 없어 제출할 수 없습니다.',
-  SUBMISSION_MISMATCH: '검토한 파일·검증 결과·사유가 달라졌습니다. 최신 내용을 다시 확인하세요.', INVALID_REASON: '변경 사유는 500자 이하이며 NUL 문자를 포함할 수 없습니다.',
+  SUBMISSION_MISMATCH: '검토한 파일·검증 결과·사유가 달라졌습니다. 최신 내용을 다시 확인하세요.', INVALID_REASON: '사유는 500자 이하이며 NUL 문자를 포함할 수 없습니다.',
 };
 export class ApiError extends Error {
   constructor(public status: number, public code?: string, public traceId?: string) {

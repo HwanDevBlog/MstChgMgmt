@@ -18,6 +18,8 @@ export default function App() {
   const sessionEpoch = useRef(0);
   const detailRef = useRef<HTMLElement>(null);
   const renderEpoch = sessionEpoch.current;
+  const viewEpoch = useRef(0);
+  const renderView = viewEpoch.current;
   const [user, setUser] = useState<User | null>(null);
   const [initializing, setInitializing] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -33,6 +35,7 @@ export default function App() {
 
   function navigate(next: Page) {
     if (next === page) return;
+    viewEpoch.current++;
     // 목록 조회 전에 입력 폼이 잠깐 표시되었다가 다시 생성되는 것을 막는다.
     setLoading(true); setSelected(null); setNotice(''); setPage(next);
   }
@@ -86,7 +89,10 @@ export default function App() {
       await api.login(String(data.get('username')), String(data.get('password')));
       setRequests([]); setEquipment([]); setSelected(null); setNotice('');
       setPage('catalog'); setUser(await api.me());
-    } catch (cause) { report(cause); }
+    } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 401) setError('아이디 또는 비밀번호가 올바르지 않습니다.');
+      else report(cause);
+    }
     finally { setBusy(false); }
   }
 
@@ -107,22 +113,29 @@ export default function App() {
     setBusy(true); setError(''); setNotice('');
     try {
       const draft = await api.create(reason);
-      setRequests(await api.mine()); setSelected(draft);
-      setNotice(`요청 #${draft.requestId}을 임시 저장했습니다.`); form.reset();
+      const rows = await api.mine();
+      if (renderView !== viewEpoch.current) return;
+      setRequests(rows); setSelected(draft);
+      setNotice(`요청 #${draft.requestId}: 임시 저장했습니다.`); form.reset();
     } catch (cause) { report(cause); }
     finally { setBusy(false); }
   }
 
   function updatedRequest(value: ChangeRequest) {
-    // 계정 전환 전에 시작한 작업의 늦은 응답을 새 세션 화면에 표시하지 않는다.
-    if (renderEpoch !== sessionEpoch.current) return;
-    setNotice(value.state === 'DRAFT' ? `요청 #${value.requestId}의 임시 내용을 저장했습니다.` : `요청 #${value.requestId}: ${states[value.state]} 처리되었습니다.`);
+    // 계정이나 메뉴를 바꾸기 전에 시작한 작업의 늦은 응답을 새 화면에 표시하지 않는다.
+    if (renderEpoch !== sessionEpoch.current || renderView !== viewEpoch.current) return;
+    setNotice(value.state === 'DRAFT' ? value.revisionId === selected?.revisionId
+      ? `요청 #${value.requestId}: 임시 내용을 저장했습니다.` : `요청 #${value.requestId}: 새 리비전(${value.revisionNumber})을 만들었습니다.` : `요청 #${value.requestId}: ${states[value.state]} 처리되었습니다.`);
     setSelected(value); setRequests(rows => page === 'approvals' && value.state !== 'SUBMITTED' ? rows.filter(row => row.requestId !== value.requestId) : rows.map(row => row.requestId === value.requestId ? value : row));
   }
 
   async function detail(id: number) {
     setBusy(true); setError('');
-    try { setSelected(await api.detail(id)); setDetailVisit(value => value + 1); }
+    try {
+      const value = await api.detail(id);
+      if (renderView !== viewEpoch.current) return;
+      setSelected(value); setDetailVisit(visit => visit + 1);
+    }
     catch (cause) { report(cause); }
     finally { setBusy(false); }
   }
@@ -130,7 +143,11 @@ export default function App() {
   async function viewRevision(id: number) {
     if (!selected) return;
     setBusy(true); setError('');
-    try { setSelected(await api.revision(selected.requestId, id)); setDetailVisit(value => value + 1); } catch (cause) { report(cause); } finally { setBusy(false); }
+    try {
+      const value = await api.revision(selected.requestId, id);
+      if (renderView !== viewEpoch.current) return;
+      setSelected(value); setDetailVisit(visit => visit + 1);
+    } catch (cause) { report(cause); } finally { setBusy(false); }
   }
   const currentRevisionId = selected ? requests.find(row => row.requestId === selected.requestId)?.revisionId ?? selected.revisionId : 0;
 

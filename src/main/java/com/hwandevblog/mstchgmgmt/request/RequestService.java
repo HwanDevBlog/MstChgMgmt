@@ -55,7 +55,7 @@ public class RequestService {
         String draftReason = reason == null ? "" : reason;
         if (draftReason.codePointCount(0, draftReason.length()) > CatalogRules.MAX_REASON_CODE_POINTS
                 || draftReason.indexOf(0) >= 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid draft reason");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "INVALID_REASON");
         }
         var request = requests.saveAndFlush(new ChangeRequest(user.id()));
         var revision = revisions.saveAndFlush(new ChangeRevision(request.getId(), draftReason));

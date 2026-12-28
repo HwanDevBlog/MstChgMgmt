@@ -4,6 +4,9 @@ test('로그인부터 본인 요청 생성과 로그아웃까지 연결된다', 
   const reason = `브라우저 연결 검증 ${Date.now()}`;
   await page.goto('/');
   await page.getByLabel('아이디').fill('tester');
+  await page.getByLabel('비밀번호').fill('wrong');
+  await page.getByRole('button', { name: '로그인', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('아이디 또는 비밀번호가 올바르지 않습니다.');
   await page.getByLabel('비밀번호').fill('1');
   await page.getByRole('button', { name: '로그인', exact: true }).click();
   await expect(page.getByRole('heading', { name: '기준정보 목록' })).toBeVisible();
